@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MONEKEN / Studio v28</title><style>*{box-sizing:border-box}body{margin:0;background:#171717;color:#eee;font:13px system-ui;display:flex;height:100dvh}aside{width:260px;padding:14px;overflow:auto;background:#222}main{flex:1;min-width:0;position:relative}canvas{display:block;touch-action:none}h2{font-size:16px}label{display:block;margin:12px 0 4px}input,select,button{background:#333;color:#eee;border:1px solid #555;padding:8px;border-radius:5px;max-width:100%}select{width:100%}input[type=number]{width:70px}button{cursor:pointer;margin:3px 0}button.active{background:#eee;color:#111}#status{position:absolute;bottom:10px;left:10px;background:#222;padding:8px;pointer-events:none}@media(max-width:650px){body{flex-direction:column}aside{width:100%;max-height:42dvh}main{min-height:0}}textarea{width:100%;min-height:64px;background:#333;color:#eee;border:0;padding:8px;resize:vertical}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.figure-label{position:absolute;transform:translate(-50%,-100%);background:#222e;color:white;padding:5px 8px;border-radius:5px;max-width:220px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:12px}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MONEKEN / Studio v30</title><style>*{box-sizing:border-box}body{margin:0;background:#171717;color:#eee;font:13px system-ui;display:flex;height:100dvh}aside{width:260px;padding:14px;overflow:auto;background:#222}main{flex:1;min-width:0;position:relative}canvas{display:block;touch-action:none}h2{font-size:16px}label{display:block;margin:12px 0 4px}input,select,button{background:#333;color:#eee;border:1px solid #555;padding:8px;border-radius:5px;max-width:100%}select{width:100%}input[type=number]{width:70px}button{cursor:pointer;margin:3px 0}button.active{background:#eee;color:#111}#status{position:absolute;bottom:10px;left:10px;background:#222;padding:8px;pointer-events:none}@media(max-width:650px){body{flex-direction:column}aside{width:100%;max-height:42dvh}main{min-height:0}}textarea{width:100%;min-height:64px;background:#333;color:#eee;border:0;padding:8px;resize:vertical}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.figure-label{position:absolute;transform:translate(-50%,-100%);background:#222e;color:white;padding:5px 8px;border-radius:5px;max-width:220px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:12px}
 body{display:grid;grid-template-columns:48px 260px minmax(0,1fr);grid-template-rows:48px minmax(0,1fr);user-select:none}header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 12px;background:#252525}header b{margin-right:auto;letter-spacing:1px}header button{font-size:17px}nav{grid-column:1;grid-row:2;background:#202020;display:flex;flex-direction:column;gap:4px;padding:5px}nav button{width:38px;height:38px;padding:7px;border:0;margin:0}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}aside{grid-column:2;grid-row:2;width:auto;max-height:none;padding:12px}main{grid-column:3;grid-row:2;min-height:0}button,input,select{border:0}aside hr{border:0;border-top:1px solid #444}dialog{color:#eee;background:#252525;border:0;border-radius:10px;width:min(440px,92vw);padding:20px}dialog::backdrop{background:#0009}dialog input:not([type=file]){width:100%}dialog .close{float:right;font-size:20px}textarea,input{user-select:text}body.hideSettings{grid-template-columns:48px 0 minmax(0,1fr)}body.hideSettings aside{display:none}aside .tool-original{display:none}@media(max-width:720px){body,body.hideSettings{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 58px}main{grid-column:1;grid-row:2}nav{grid-column:1;grid-row:3;flex-direction:row;overflow-x:auto;align-items:center;padding:6px;gap:5px}nav button{flex:0 0 42px;height:44px}aside{display:none;position:fixed;z-index:5;bottom:58px;left:0;right:0;max-height:65dvh;border-radius:14px 14px 0 0}body.mobileSettings aside{display:block}header b{font-size:12px}#status{bottom:6px;font-size:11px}}
 </style><style>body,body.hideSettings{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 60px}main{grid-column:1;grid-row:2}nav{grid-column:1;grid-row:3;flex-direction:row;overflow-x:auto;align-items:center}nav button{flex:0 0 44px}#settings{display:none;position:fixed;z-index:8;left:12px;top:60px;bottom:auto;width:min(340px,94vw);max-height:calc(100dvh - 135px);border-radius:12px;overflow:auto}body.panelOpen #settings{display:block}#panelHead{position:sticky;top:0;background:#222;display:flex;justify-content:space-between;align-items:center;touch-action:none;cursor:move;z-index:2}.locked{background:repeating-linear-gradient(135deg,#171717 0 9px,#b99b20 9px 15px)!important;color:white!important}input[type=range]{width:100%}#panelFoot{position:sticky;bottom:0;background:#222;display:flex;gap:8px}#userOpen{display:none}</style><header><b>MONEKEN / STUDIO</b><button id="settingsToggle" aria-label="Настройки">☷</button><button id="aiOpen">✦ ИИ</button><button id="userOpen" aria-label="Меню пользователя">⋮</button></header><nav id="tools"></nav><aside id="settings"><h2>Параметры фигур</h2><small>1000 × 1000</small><label>Библиотека фигур</label><select id="model"></select><label>Загрузить GLB / GLTF / OBJ / STL и файлы текстур</label><input id="upload" type="file" accept=".glb,.gltf,.obj,.stl,.mtl,.bin,.png,.jpg,.jpeg,.webp,.ktx2" multiple><button id="remove">Удалить свою модель</button><label><input id="original" type="checkbox" checked> Оригинальные материалы модели</label><label>Цвет (при отключении оригинала)</label><input id="color" type="color" value="#eeeeee"><label>Размер блока</label><input id="bw" type="number" min="1" max="10" value="3"> × <input id="bh" type="number" min="1" max="10" value="3"><label>Масштаб</label><input id="size" type="number" min="0.1" max="1" step="0.1" value="0.8"><label>Высота (клеток)</label><input id="height" type="number" min="0.1" max="5" step="0.1" value="1.5"><label>Поворот (°)</label><input id="rotation" type="number" value="0" step="15"><label>Шаг вращения (°)</label><input id="turnStep" type="number" min="1" max="360" value="45"><label>Комментарий над фигурой</label><textarea id="commentText" maxlength="500" placeholder="Текст комментария"></textarea><label><input id="showLabels" type="checkbox"> Показывать комментарии</label><hr><button id="paint" class="active">Поставить</button> <button id="erase">Ластик</button> <button id="comment">Комментарий</button> <button id="camera">Камера</button><button id="rotate">Вращение фигур</button><br><button id="undo">Отмена</button> <button id="clear">Очистить</button><br><button id="top">Сверху</button> <button id="fit">Вся доска</button> <button id="center">Центр</button><br><button id="save">Сохранить поле</button> <button id="load">Восстановить</button><p id="msg"></p><small>Колесо — масштаб. Правая кнопка — перемещение. В режиме камеры доступны вращение и жесты.</small></aside><main id="view"><div id="labels"></div><div id="status"></div></main><dialog id="aiDialog"><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form><h2>ИИ / Генерация модели</h2><label>Промпт</label><textarea id="aiPrompt" placeholder="Опишите форму, материал и стиль фигуры"></textarea><label>URL сервера генерации (POST JSON)</label><input id="aiEndpoint" type="url" placeholder="https://your-server.example/generate"><button id="aiGenerate">Создать модель</button><p id="aiStatus">Требуется подключённый сервер генерации GLB.</p></dialog><dialog id="userDialog"><form method="dialog"><button class="close">×</button></form><h2>Пользователь</h2><label>Имя</label><input id="userName" maxlength="80"><button id="userSave">Сохранить профиль</button><p id="libraryCount"></p><button id="exportModels">Экспорт библиотеки</button><label>Восстановить библиотеку</label><input id="importModels" type="file" accept=".json"><p id="userStatus"></p></dialog><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><script type="module">
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MTLLoader} from 'three/addons/loaders/MTLLoader.js';import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';import {STLLoader} from 'three/addons/loaders/STLLoader.js';
@@ -8,16 +8,18 @@ const redoStack=[];const library=new Map(), cells=new Map(), history=[];const ma
 function normalize(g){g.updateMatrixWorld(true);let b=new T.Box3().setFromObject(g),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(!Number.isFinite(s.y)||s.y<=0)throw Error('Пустая модель');let wrap=new T.Group();g.position.sub(new T.Vector3(c.x,b.min.y,c.z));wrap.add(g);let outer=new T.Group();outer.add(wrap);wrap.scale.set(1/Math.max(s.x,s.z,.00001),1/s.y,1/Math.max(s.x,s.z,.00001));return outer}
 // ===== v22 / ЭТАП 1. Белый список 3D-фигур. Не загружаем папку целиком. =====
 const FIGURES22 = Object.freeze([
- {id:'girl',api:'mannequin',name:'Базовая модель',file:'girl_3d..glb',folder:'model',premium:false},
- {id:'b0',api:'pawn',name:'Пешка',file:'Model-strit.glb',folder:'model',premium:false},
- {id:'b2',api:'knight',name:'Конь',file:'model-strit park.glb',folder:'model',premium:false},
- {id:'b5',api:'king',name:'Король',file:'model-style-mini.glb',folder:'model',premium:false},
- {id:'e4',api:'pyramid',name:'Пирамида',file:'Model-gen-style.glb',folder:'Star-model',premium:true}
+ {id:'girl',api:'mannequin',name:'Базовая модель',file:'girl_3d..glb',premium:false},
+ {id:'b0',api:'pawn',name:'Пешка',file:'Model-strit.glb',premium:false},
+ {id:'b2',api:'knight',name:'Конь',file:'model-strit park.glb',premium:false},
+ {id:'b5',api:'king',name:'Король',file:'model-style-mini.glb',premium:false},
+ {id:'e4',api:'pyramid',name:'Пирамида',file:'Model-gen-style.glb',premium:true}
 ]);
+// Имена файлов — единственный идентификатор передачи. Папки знает только сервер.
 const FIGURE_BY_ID22 = new Map(FIGURES22.map(m=>[m.id,m]));
 const USER_LIMIT_FREE22=10, USER_LIMIT_NFT22=50;
 const PROMPT_LIMIT22=2000, TAG_KEY_LIMIT22=80, TAG_VALUE_LIMIT22=500, TAG_ROWS_LIMIT22=20;
 let unlocked=false;
+let premiumNames30=new Set();
 // Сначала создаём кнопки, но не подменяем настоящие GLB примитивами.
 function add(id,name,g,custom=false){
  const prior=library.get(id);
@@ -32,7 +34,7 @@ for(const m of FIGURES22){
 $('model').value='girl';
 // Старые удалённые системные ID исключаем из импорта, но оставляем данные в IndexedDB.
 function site12(id){return typeof id==='string'&&(/^(b[0-5]|e[0-7]|girl|men)$/.test(id)||id.startsWith('catalog:'))}
-function locked12(id){return FIGURE_BY_ID22.get(id)?.premium===true&&!unlocked}
+function locked12(id){const m=FIGURE_BY_ID22.get(id);return m?.premium===true&&(!unlocked||!premiumNames30.has(m.file))}
 function ready22(id){return !!library.get(id)?.g&&!locked12(id)}
 function userLimit22(){return unlocked?USER_LIMIT_NFT22:USER_LIMIT_FREE22}
 function cleanTag22(tag){
@@ -94,7 +96,7 @@ let startPointer=null;const cv=renderer.domElement;cv.addEventListener('pointerd
 function payload(){if(!region)throw Error('Сначала выделите область');let rows=[],used=new Set();for(const [k,a] of field){let x=k%1000,z=Math.floor(k/1000);if(x<region.x||x>=region.x+region.w||z<region.z||z>=region.z+region.h)continue;rows.push({x,z,weights:[...a]});for(const i of a.keys())used.add(i)}if(!rows.length)throw Error('В области нет смешанных моделей');return {region,sources:[...used].map(i=>({index:i,...sources[i]})),cells:rows,image:$('mixPreview').toDataURL('image/png'),prompt:prompt22($('mixPrompt').value),format:'png'}}
 function openMix(){if(!region){selectMode();return}running=false;let c=$('mixPreview');c.width=region.w;c.height=region.h;c.getContext('2d').drawImage(fieldCanvas,region.x,region.z,region.w,region.h,0,0,region.w,region.h);$('mixStatus').textContent='';md.showModal()};$('diffAI').onclick=openMix;
 $('mixExport').onclick=()=>{try{let url=URL.createObjectURL(new Blob([JSON.stringify(payload())],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='mixed-models.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){$('mixStatus').textContent=e.message}};$('mixGenerate').onclick=async()=>{let b=$('mixGenerate');b.disabled=true;try{let endpoint=$('mixEndpoint').value.trim();if(!endpoint)throw Error('Укажите URL API');$('mixStatus').textContent='Генерация…';let result=await studioGenerate('style_image',payload(),$('mixStatus'));let blob=result.blob;if(!blob.type.startsWith('image/'))throw Error('API должен вернуть изображение');let img=$('mixResult');if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(blob);$('mixStatus').textContent='Готово';await studioAck(result)}catch(e){$('mixStatus').textContent=e.message}finally{b.disabled=false}};
-for(const [id,path,title] of [['diffStart','M3 7q4-5 9 0t9 0M3 12q4-5 9 0t9 0M3 17q4-5 9 0t9 0','Растекание'],['diffPause','M9 4v16M15 4v16','Пауза'],['diffSelect','M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6','Выделение'],['diffAI','M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z','ИИ изображения'],['diffReset','M4 11a8 8 0 1 1 3 7M4 4v7h7','Сброс диффузии']]){let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;b.onclick=()=>$(id).click();$('tools').append(b)}
+for(const [id,path,title] of [['diffStart','M3 7q4-5 9 0t9 0M3 12q4-5 9 0t9 0M3 17q4-5 9 0t9 0','Растекание'],['diffPause','M9 4v16M15 4v16','Пауза'],['diffSelect','M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6','Выделение'],['diffAI','M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z','ИИ изображения'],['diffReset','M4 11a8 8 0 1 1 3 7M4 4v7h7','Сброс диффузии']]){let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;b.onclick=()=>$(id).click();b.dataset.tool=id;$('tools').append(b)}
 
 
 const panel=$('settings');let selected=null;const head=document.createElement('div');head.id='panelHead';head.innerHTML='<b>Настройки инструмента</b><button id="panelClose">×</button>';panel.prepend(head);const foot=document.createElement('div');foot.id='panelFoot';foot.innerHTML='<button id="back5">← Назад</button><button id="forward5">Вперёд →</button>';panel.append(foot);$('panelClose').onclick=()=>document.body.classList.remove('panelOpen');$('settingsToggle').onclick=()=>document.body.classList.toggle('panelOpen');$('back5').onclick=()=>$('undo').click();$('forward5').onclick=()=>{let a=redoStack.pop();if(!a)return;history.push(a.map(([k])=>[k,cells.get(k)]));for(let [k,v] of a){if(v)cells.set(k,v);else cells.delete(k)}dirty=true};let move;head.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;let r=panel.getBoundingClientRect();move=[e.clientX-r.left,e.clientY-r.top];head.setPointerCapture(e.pointerId)};head.onpointermove=e=>{if(move){panel.style.left=Math.max(0,Math.min(innerWidth-panel.offsetWidth,e.clientX-move[0]))+'px';panel.style.top=Math.max(0,Math.min(innerHeight-100,e.clientY-move[1]))+'px'}};head.onpointerup=head.onpointercancel=()=>move=null;
@@ -110,7 +112,7 @@ const vines=new T.Group();scene.add(vines);function drawVines(){vines.visible=fa
 $('gen5').onclick=()=>{let v=cells.get(selected);if(!v)return;$('aiPrompt').value=prompt22('Создай реалистичную 3D модель персонажа. '+(v.blend||v.comment||library.get(v.id)?.name));$('aiDialog').showModal()};
 let surface=1000;const oldHit=hit;hit=function(e){let p=oldHit(e),lo=(1000-surface)/2;return p&&p.x>=lo&&p.z>=lo&&p.x<lo+surface&&p.z<lo+surface?p:null};$('surface5').onchange=()=>{surface=Math.round(clamp('surface5',10,1000)/2)*2;board.scale.set(surface/1000,surface/1000,1);board.material.fragmentShader=board.material.fragmentShader.replace(/v\*\d+\./,'v*'+surface+'.');board.material.needsUpdate=true;fm.scale.set(surface/1000,surface/1000,1)};
 const profile=document.createElement('button');profile.textContent='◎';profile.title='Профиль';profile.onclick=()=>$('userOpen').click();$('tools').append(profile);for(let b of $('tools').children){if(['paint','rotate','comment','erase'].includes(b.dataset.tool))b.addEventListener('click',()=>document.body.classList.add('panelOpen'))}
-const wallet=document.createElement('section');wallet.innerHTML='<h3>TON / NFT</h3><p id="collectionName13">NFT-коллекция</p><label>TON Connect manifest URL</label><input id="manifest5" type="url" placeholder="https://ваш-сайт/tonconnect-manifest.json"><button id="wallet5">Подключить кошелёк</button><p id="walletStatus5">Дополнительные инструменты закрыты</p>'; $('userDialog').append(wallet);let tonUI;const premium=document.createElement('button');premium.textContent='✦';premium.title='NFT: генерация смешанного персонажа';premium.className='locked';premium.onclick=()=>{if(unlocked){$('gen5').click();return}let d=document.createElement('dialog');d.innerHTML='<h2>Генерация гибридного персонажа</h2><svg viewBox="0 0 160 100" width="160"><circle cx="80" cy="20" r="12" fill="#aaa"/><path d="M65 35h30l10 40H55z" fill="#aaa"/><path d="M0 80Q80 0 160 80" fill="none" stroke="#d9b522" stroke-width="4"/></svg><p>Выберите смешанный манекен и создайте новую модель по его составу. Требуется NFT-билет.</p><button>Закрыть</button>';document.body.append(d);d.querySelector('button').onclick=()=>{d.close();d.remove()};d.showModal()};$('tools').append(premium);
+const wallet=document.createElement('section');wallet.innerHTML='<h3>TON / NFT</h3><p id="collectionName13">NFT-коллекция</p><input id="manifest5" type="hidden"><button id="wallet5">Подключить кошелёк</button><p id="walletStatus5">Дополнительные инструменты закрыты</p>'; $('userDialog').append(wallet);let tonUI;const premium=document.createElement('button');premium.textContent='✦';premium.title='NFT: генерация смешанного персонажа';premium.className='locked';premium.onclick=()=>{if(unlocked){$('gen5').click();return}let d=document.createElement('dialog');d.innerHTML='<h2>Генерация гибридного персонажа</h2><svg viewBox="0 0 160 100" width="160"><circle cx="80" cy="20" r="12" fill="#aaa"/><path d="M65 35h30l10 40H55z" fill="#aaa"/><path d="M0 80Q80 0 160 80" fill="none" stroke="#d9b522" stroke-width="4"/></svg><p>Выберите смешанный манекен и создайте новую модель по его составу. Требуется NFT-билет.</p><button>Закрыть</button>';document.body.append(d);d.querySelector('button').onclick=()=>{d.close();d.remove()};d.showModal()};$('tools').append(premium);
 const config12={collectionAddress:'0:ba5ddc35871d52260571eae85e2435266e1f5007550f5d152f55c68f09d376bb',collectionName:'Micely',marketUrl:'https://getgems.io/collection/EQC6Xdw1hx1SJgVx6uheJDUmbh9QB1UPXRUvVcaPCdN2u0PF',orderUrl:''};
 $('manifest5').readOnly=true;
 let walletEpoch12=0;
@@ -159,7 +161,6 @@ $('archiveClose20').onclick=()=>archiveDialog20.close();
 $('archiveClear20').onclick=()=>{if(confirm('Очистить журнал только в этом браузере?')){archive20=[];saveArchive20()}};
 $('archiveExport20').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(archive20,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='moneken-requests.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('archiveJobs20').onclick=()=>refreshStudioJobs20().catch(e=>alert(e.message));
-const healthButton20=document.createElement('button');healthButton20.textContent='Проверить сервер';healthButton20.onclick=async()=>{try{const d=await studioJson('/health',undefined,'');$('walletStatus5').textContent='Сервер: '+d.version}catch(e){$('walletStatus5').textContent='Сервер недоступен: '+e.message}};$('wallet5').after(healthButton20);
 function renderArchive20(){
  const list=$('archiveList20'),open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.id));list.replaceChildren();
  for(const x of archive20){
@@ -182,7 +183,7 @@ async function studioApi(path,body,token=studioToken){
  const headers={'X-Request-ID':httpId};if(token)headers.Authorization='Bearer '+token;
  if(body!==undefined)headers['Content-Type']='application/json';
  try{
-  const r=await fetch(api20+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});
+  const r=await fetch(api20+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(path==='/api/models/request'?300000:60000)});
   record.status=r.status;const type=r.headers.get('Content-Type')||'';
   if(type.includes('application/json')){let data;try{data=await r.clone().json()}catch{data={error:'Некорректный JSON'}}record.response=compact20(data);if(!r.ok)throw Error(method+' '+path+' · HTTP '+r.status+' · '+(data.error||''))}
   else if(!r.ok){record.response={error:'HTTP '+r.status};throw Error('HTTP '+r.status)}
@@ -203,32 +204,48 @@ function studioLock(on){
  refresh10();void updateCount12();
 }
 async function clearStudioWallet20(logout=true){
- const old=studioToken;studioToken='';studioAddress='';studioAttempt=null;studioJobs20=[];walletGeneration20++;
+ const old=studioToken;studioToken='';studioAddress='';studioAttempt=null;studioJobs20=[];premiumNames30.clear();walletGeneration20++;
  studioLock(false);$('walletDisconnect20').disabled=!tonUI?.connected;
- if(typeof studioCatalog==='function')void studioCatalog();
+ 
  if(old&&logout)try{await studioJson('/api/auth/logout',{},old)}catch(e){$('walletStatus5').textContent='Локально отключён; сервер не подтвердил выход: '+e.message}
 }
+// ЭТАП 2. TON Connect подписывает одно задание; сервер один раз проверяет Micely.
+// Дубли событий SDK, загрузка GLB и работа ИИ не запускают повторную проверку.
 async function studioCheck(w){
- if(!w){await clearStudioWallet20();$('walletStatus5').textContent='Кошелёк не подключён';return}
- const generation=walletGeneration20;if(!studioToken||studioAddress!==w.account.address)studioLock(false);
+ if(!w){
+  if(studioToken||studioAddress){await clearStudioWallet20();renderStudioJobs20()}
+  $('walletStatus5').textContent='Кошелёк не подключён';return;
+ }
+ if(studioToken&&studioAddress===w.account.address)return;
+ if(studioToken&&studioAddress!==w.account.address)await clearStudioWallet20();
+ const generation=walletGeneration20;
+ studioLock(false);
  try{
   if(w.account.chain!=='-239')throw Error('Требуется TON mainnet');
-  let info;
-  if(studioToken&&studioAddress===w.account.address){info=await studioJson('/api/me')}
-  else{
-   const proof=w.connectItems?.tonProof?.proof;
-   if(!studioAttempt||!proof||proof.payload!==studioAttempt.payload)throw Error('Подключите кошелёк повторно для подписи TON');
-   const attempt=studioAttempt.attempt;studioAttempt=null;
-   info=await studioJson('/api/auth/verify',{address:w.account.address,network:w.account.chain,public_key:w.account.publicKey,proof:{...proof,state_init:w.account.walletStateInit},attempt},'');
+  const proof=w.connectItems?.tonProof?.proof;
+  if(!studioAttempt||!proof||proof.payload!==studioAttempt.payload){
+   $('walletStatus5').textContent='Подпишите подключение для проверки Micely';
+   $('walletDisconnect20').disabled=false;
+   return;
   }
-  if(generation!==walletGeneration20||tonUI?.wallet?.account.address!==w.account.address){if(info.token)await studioJson('/api/auth/logout',{},info.token).catch(()=>{});return}
-  if(info.token){studioToken=info.token;studioAddress=w.account.address}
+  const attempt=studioAttempt.attempt;studioAttempt=null;
+  $('walletStatus5').textContent='Проверка коллекции Micely…';
+  const info=await studioJson('/api/auth/verify',{address:w.account.address,network:w.account.chain,public_key:w.account.publicKey,proof:{...proof,state_init:w.account.walletStateInit},attempt},'');
+  if(generation!==walletGeneration20||tonUI?.wallet?.account.address!==w.account.address){
+   if(info.token)void studioJson('/api/auth/logout',{},info.token).catch(()=>{});return;
+  }
+  if(!info.token)throw Error('Сервер не вернул разрешение сессии');
+  studioToken=info.token;studioAddress=w.account.address;
   const valid=info.eligible===true&&info.collectionName===NFT_NAME20&&info.collectionAddress===NFT_ADDRESS20;
+  premiumNames30=new Set(valid&&Array.isArray(info.premiumFiles)?info.premiumFiles:[]);
   studioLock(valid);studioJobs20=info.jobs||[];renderStudioJobs20();
-  $('walletStatus5').textContent=valid?'Micely — NFT подтверждён сервером': 'Micely — подходящий NFT не найден';
+  $('walletStatus5').textContent=valid?'Micely — коллекция подтверждена':'Micely — подходящий NFT не найден';
   $('walletDisconnect20').disabled=false;
-  if(typeof studioCatalog==='function')void studioCatalog();
- }catch(e){await clearStudioWallet20();$('walletStatus5').textContent=e.message}
+  // Сервер разрешил конкретный список файлов. Выдача запускается сразу, не по отдельной кнопке.
+  if(valid)void preloadFigures30(FIGURES22.filter(m=>m.premium&&premiumNames30.has(m.file)),generation);
+ }catch(e){
+  if(generation===walletGeneration20){await clearStudioWallet20();$('walletStatus5').textContent=e.message}
+ }
 }
 async function studioConnect(){
  const b=$('wallet5');b.disabled=true;
@@ -240,7 +257,7 @@ async function studioConnect(){
    tonUI.onStatusChange(w=>{studioWalletChain=studioWalletChain.catch(()=>{}).then(()=>studioCheck(w))});
    await tonUI.connectionRestored;await studioWalletChain;
   }
-  if(tonUI.connected&&studioToken){await studioCheck(tonUI.wallet);if(studioToken)return}
+  if(tonUI.connected&&studioToken&&studioAddress===tonUI.wallet?.account.address)return;
   if(tonUI.connected){await tonUI.disconnect();await studioWalletChain}
   tonUI.setConnectRequestParameters({state:'loading'});
   studioAttempt=await studioJson('/api/auth/challenge',{},'');
@@ -258,7 +275,7 @@ $('collectionName13').textContent='Micely';
 $('aiEndpoint').value=api20+'/api/jobs';$('aiEndpoint').readOnly=true;
 $('mixEndpoint').value=api20+'/api/jobs';$('mixEndpoint').readOnly=true;
 $('userSave').onclick=async()=>{const name=$('userName').value.trim().slice(0,80);localStorage.setItem('chessUser',name);try{if(studioToken)await studioJson('/api/profile',{name});$('userStatus').textContent=studioToken?'Профиль сохранён на сервере':'Локальный профиль сохранён'}catch(e){$('userStatus').textContent=e.message}};
-setInterval(()=>{if(studioToken&&tonUI?.wallet)studioWalletChain=studioWalletChain.catch(()=>{}).then(()=>studioCheck(tonUI.wallet))},60000);
+// Нет таймера повторной проверки NFT.
 
 // Generation: POST creates a job, GET observes it, GET file returns bytes, POST ack follows import.
 async function studioGenerate(kind,b,status){
@@ -384,7 +401,7 @@ const css12=document.createElement('style');css12.textContent=`.libraryItem10.si
 const count12=document.createElement('small');$('upload').after(count12);
 async function updateCount12(){try{const n=(await store('models','readonly',s=>s.getAll())).filter(r=>!site12(r.id)).length;const limit=userLimit22();count12.textContent=n+' / '+limit;$('upload').disabled=n>=limit}catch{count12.textContent='Хранилище недоступно';$('upload').disabled=true}}
 new MutationObserver(updateCount12).observe(native10,{childList:true});void updateCount12();
-for(const [label,fn] of [['Купить NFT',()=>{if(config12.marketUrl?.startsWith('https://'))window.open(config12.marketUrl,'_blank','noopener');else $('walletStatus5').textContent='Ссылка на покупку ещё не настроена'}],['Заказать талон',()=>{if(config12.orderUrl?.startsWith('https://'))window.open(config12.orderUrl,'_blank','noopener');else $('walletStatus5').textContent='Сервис заказа талонов ещё не настроен'}]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;wallet.append(b)}
+for(const [label,fn] of [['Купить NFT',()=>{if(config12.marketUrl?.startsWith('https://'))window.open(config12.marketUrl,'_blank','noopener');else $('walletStatus5').textContent='Ссылка на покупку ещё не настроена'}]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;wallet.append(b)}
 
 
 // v14: фотография лица передаётся только при явном запуске генерации.
@@ -399,50 +416,61 @@ faceUI14('ai','aiGenerate');faceUI14('blend','blendRun');
 // v14: каталог костюмов публикуется вместе с сайтом, без доступа к диску администратора.
 const infoDialog14=document.createElement('dialog');document.body.append(infoDialog14);
 function info14(id){const entry=library.get(id);if(!entry)return;const meta=catalog14.get(id)||{},tag=entry.tag||{};infoDialog14.replaceChildren();const close=document.createElement('button');close.textContent='×';close.onclick=()=>infoDialog14.close();const h=document.createElement('h2');h.textContent=entry.name;infoDialog14.append(close,h);if(meta.photo){const img=document.createElement('img');img.src=meta.photo;img.style.cssText='max-width:100%;max-height:240px;object-fit:contain';infoDialog14.append(img)}for(const [k,v] of Object.entries({'Год':meta.year||tag['Эпоха'],'Описание':meta.description||tag['Описание'],...tag})){if(!v)continue;const p=document.createElement('p');p.textContent=k+': '+v;infoDialog14.append(p)}if(/^https?:\/\//i.test(meta.link||'')){const a=document.createElement('a');a.href=meta.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Источник';infoDialog14.append(a)}infoDialog14.showModal()}
-// ===== v22 / ЭТАП 6. Запрос только одной модели, выдача из GUI, ACK после разбора GLB. =====
-const figureStatus22=document.createElement('small');figureStatus22.hidden=true;library10.append(figureStatus22);
+// ===== v30 / ЭТАП 3. Получение бинарного GLB по имени файла. =====
+// Один запрос = один файл. Нет прямых путей, каталога по HTTP, кнопки отправки или ACK.
+const figureStatus22=document.createElement('small');figureStatus22.hidden=true;
+figureStatus22.className='figureStatus30';figureStatus22.setAttribute('role','status');library10.append(figureStatus22);
+const bootStatus30=document.createElement('span');
+bootStatus30.id='bootStatus30';bootStatus30.setAttribute('role','status');$('settingsToggle').before(bootStatus30);
 function showFigureError22(message){figureStatus22.textContent=message;figureStatus22.hidden=!message;}
-let catalogStatus22=new Map();
 const inFlight22=new Map();
-// Сервер отдаёт только метаданные; не загружаем GLB при обновлении каталога.
-async function studioCatalog(){
- try{const data=await studioJson('/api/catalog');catalogStatus22=new Map(data.models.map(x=>[x.id,x]));}
- catch(e){catalogStatus22.clear()}
-}
-// GitHub Pages содержит исключительно бесплатные модели. Пробел в пути кодируется.
-function publicModelURL22(m){
- if(m.premium)throw Error('Закрытая модель не имеет публичной ссылки');
- return new URL('./'+m.folder+'/'+encodeURIComponent(m.file), new URL('https://roman22022000.github.io/Maneken/')).href;
-}
 async function loadFigure22(id){
  const m=FIGURE_BY_ID22.get(id);if(!m)return;
  if(locked12(id))throw Error('Требуется подтверждённая коллекция Micely');
  if(ready22(id))return;
- if(inFlight22.has(id))return inFlight22.get(id);
  const token=m.premium?studioToken:'',epoch=walletGeneration20;
- if(m.premium&&!token)throw Error('Подключите кошелёк');
+ if(m.premium&&(!token||!premiumNames30.has(m.file)))throw Error('Сервер не разрешил эту модель');
+ const existing=inFlight22.get(id);
+ if(existing&&(!m.premium||existing.epoch===epoch))return existing.task;
  const task=(async()=>{
   showFigureError22('Загрузка: '+m.name);
-  let blob,fromServer=false;const requestId=crypto.randomUUID();
-  try{
-   const r=await studioApi('/api/catalog/'+m.api+'/request',{requestId},token);
-   blob=await r.blob();fromServer=true;
-  }catch(error){
-   // Единый источник GLB: сервер; ошибки не маскируются резервной загрузкой.
-   throw error;
-  }
-  if(blob.size<20 || new TextDecoder().decode(await blob.slice(0,4).arrayBuffer())!=='glTF')throw Error('Сервер вернул не GLB');
-  if(m.premium&&(walletGeneration20!==epoch||studioToken!==token||!unlocked))throw Error('Доступ к коллекции закрыт');
+  const requestId=crypto.randomUUID();
+  const r=await studioApi('/api/models/request',{filename:m.file,requestId},token);
+  if(!(r.headers.get('Content-Type')||'').startsWith('model/gltf-binary'))throw Error('Сервер вернул не GLB. Проверьте версию GUI.');
+  const blob=await r.blob();
+  if(blob.size<20 || new TextDecoder().decode(await blob.slice(0,4).arrayBuffer())!=='glTF')throw Error('Некорректный GLB');
+  if(m.premium&&(walletGeneration20!==epoch||studioToken!==token||!unlocked))return;
   const model=await parse(new File([blob],m.file));
-  if(m.premium&&(walletGeneration20!==epoch||studioToken!==token||!unlocked))throw Error('Доступ к коллекции закрыт');
-  // GLB хранится в оперативной памяти, а не в пользовательской IndexedDB/экспорте.
+  if(m.premium&&(walletGeneration20!==epoch||studioToken!==token||!unlocked))return;
+  // Модели каталога не сохраняются в IndexedDB/экспорт пользовательских GLB.
   add(id,m.name,model,true);
-  library.get(id).premium14=m.premium;catalog14.set(id,{id:m.api,name:m.name,category:m.folder});
+  library.get(id).premium14=m.premium;catalog14.set(id,{id:m.api,name:m.name});
   dirty=true;refresh10();showFigureError22('');
-  if(fromServer)await studioJson('/api/catalog/'+m.api+'/ack',{requestId},token).catch(e=>console.warn('ACK:',e.message));
  })();
- inFlight22.set(id,task);
- try{await task}finally{inFlight22.delete(id)}
+ const entry={task,epoch};inFlight22.set(id,entry);
+ try{await task}finally{if(inFlight22.get(id)===entry)inFlight22.delete(id)}
+}
+async function preloadFigures30(models,epoch=null){
+ // Последовательное получение ограничивает нагрузку на домашний сервер и память браузера.
+ const errors=[];
+ for(let i=0;i<models.length;i++){
+  if(epoch!==null&&walletGeneration20!==epoch)return;
+  const m=models[i];
+  if(epoch===null)bootStatus30.textContent='Модели '+(i+1)+' / '+models.length;
+  try{
+   await loadFigure22(m.id);
+   // На доску автоматически ставится только манекен; все прочие доступны в библиотеке.
+   if(m.id==='girl'&&ready22(m.id)&&!cells.size){
+    cells.set(500500,{id:'girl',original:true,color:'#ffffff',size:.8,height:1.5,rot:0,comment:'',labelVisible:false});dirty=true;
+   }
+  }catch(e){errors.push(m.name+': '+e.message)}
+ }
+ if(epoch!==null&&walletGeneration20!==epoch)return;
+ if(epoch===null)bootStatus30.textContent=errors.length?'Не загружено: '+errors.length:'';
+ if(errors.length){
+  showFigureError22(errors.join(' · '));
+  if(epoch!==null)$('walletStatus5').textContent='Micely подтверждена. '+errors.join(' · ');
+ }else showFigureError22('');
 }
 async function selectFigure22(id){
  if(locked12(id)){access12();throw Error('Требуется NFT Micely')}
@@ -454,9 +482,58 @@ async function selectFigure22(id){
 for(const id of ['aiPrompt','mixPrompt','blendPrompt'])$(id).maxLength=PROMPT_LIMIT22;
 for(const id of ['commentText','cellComment9'])$(id).maxLength=TAG_VALUE_LIMIT22;
 $('userName').maxLength=TAG_KEY_LIMIT22;
-// Манекен единственный загружается автоматически. Остальные — только по кнопке/восстановлению доски.
-void studioCatalog();
-void loadFigure22('girl').then(()=>{
- if(!cells.size){cells.set(500500,{id:'girl',original:true,color:'#ffffff',size:.8,height:1.5,rot:0,comment:'',labelVisible:false});dirty=true}
-}).catch(e=>showFigureError22('Базовая модель: '+e.message));
+// ===== v30 / компактная панель инструментов, одинаковая сетка кнопок. =====
+const bar30=$('tools');
+const group30=[
+ ['Работа с фигурами',['paint','erase','rotate','comment','undo','clear']],
+ ['Вид',['camera','top','fit','center']],
+ ['Смешивание',['diffStart','diffPause','diffSelect','diffAI','diffReset']],
+ ['Файлы',['save','load']]
+];
+const buttons30=[...bar30.children];
+for(const [label,ids] of group30){
+ for(const id of ids){const b=buttons30.find(x=>x.dataset.tool===id);if(b){bar30.append(b);b.dataset.group30=label;}}
+}
+for(const b of buttons30.filter(x=>!x.dataset.tool||!group30.flatMap(x=>x[1]).includes(x.dataset.tool)))bar30.append(b);
+profile.setAttribute('aria-label','Профиль и кошелёк');
+premium.setAttribute('aria-label','ИИ для владельцев Micely');
+for(const b of bar30.querySelectorAll('button'))if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.title||b.textContent);
+const style30=document.createElement('style');
+style30.textContent=`
+:root{--surface30:#242424;--border30:#3b3b3b;--control30:#303030;--accent30:#f0f0f0}
+body,body.hideSettings{grid-template-rows:50px minmax(0,1fr) 58px}
+header{gap:4px;padding:0 12px;border-bottom:1px solid #333}
+header b{font-size:13px;letter-spacing:.45px;white-space:nowrap}
+header button,nav button{margin:0;display:inline-flex;align-items:center;justify-content:center}
+header button{min-width:38px;height:36px;padding:0 10px;font-size:14px;border-radius:7px}
+#bootStatus30{font-size:11px;color:#b6b6b6;text-align:right;max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tools{gap:3px;padding:7px 10px;justify-content:safe center;align-items:center;background:#202020;border-top:1px solid #373737;scrollbar-width:none;overflow-x:auto}
+#tools button{width:42px;min-width:42px;height:42px;flex:0 0 42px;padding:0;border-radius:7px;background:transparent;color:#ddd;font-size:18px}
+#tools button:hover{background:#343434}
+#tools button.active{background:#e3e3e3;color:#171717}
+#tools button:disabled{opacity:.42;cursor:default}
+#tools button[data-group30="Вид"]:first-of-type{margin-left:0}
+#settings{padding:10px;border:1px solid #393939;max-height:calc(100dvh - 132px)}
+#panelHead{gap:4px;min-height:38px;padding-bottom:3px}
+#panelHead button{width:34px;height:34px;margin:0;padding:0}
+#panelHead+div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;margin:4px 0 10px}
+#panelHead+div button{margin:0;padding:7px 3px;font-size:12px;min-height:34px}
+#panelFoot{gap:4px;padding-top:4px}
+#panelFoot button{flex:1;margin:0;min-height:34px}
+#settings label{margin:9px 0 3px}
+#settings button,dialog button{min-height:36px;border-radius:6px}
+#settings .libraryItem10{grid-template-columns:minmax(0,1fr) 34px 34px;gap:3px;padding:2px 3px}
+#settings .libraryItem10 button{margin:0;padding:4px 6px;min-height:36px}
+.libraryToggle10{margin:0;min-height:38px}
+.figureStatus30{display:block;color:#dfb49d;margin:5px 0;font-size:11px;overflow-wrap:anywhere}
+dialog{padding:16px;border:1px solid #414141;border-radius:12px}
+dialog h2{margin:0 0 10px}
+dialog button{margin:2px 2px 2px 0}
+dialog #wallet5,dialog #walletDisconnect20{width:100%;margin:2px 0}
+button:focus-visible{outline:2px solid #ebebeb;outline-offset:2px}
+@media(max-width:650px){body,body.hideSettings{grid-template-rows:48px minmax(0,1fr) 59px}header{padding:0 7px}header b{font-size:11px}#tools{justify-content:flex-start;padding:7px 6px;gap:3px}#tools button{height:44px;width:44px;min-width:44px;flex-basis:44px}#settings{left:6px;top:55px;width:min(340px,calc(100vw - 12px));max-height:calc(100dvh - 124px)}}
+`;
+document.head.append(style30);
+// ЭТАП 4. При открытии сайта автоматически выдаём все четыре бесплатных GLB.
+void preloadFigures30(FIGURES22.filter(m=>!m.premium));
 </script></html>
