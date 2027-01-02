@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MONEKEN / Studio v30</title><style>*{box-sizing:border-box}body{margin:0;background:#171717;color:#eee;font:13px system-ui;display:flex;height:100dvh}aside{width:260px;padding:14px;overflow:auto;background:#222}main{flex:1;min-width:0;position:relative}canvas{display:block;touch-action:none}h2{font-size:16px}label{display:block;margin:12px 0 4px}input,select,button{background:#333;color:#eee;border:1px solid #555;padding:8px;border-radius:5px;max-width:100%}select{width:100%}input[type=number]{width:70px}button{cursor:pointer;margin:3px 0}button.active{background:#eee;color:#111}#status{position:absolute;bottom:10px;left:10px;background:#222;padding:8px;pointer-events:none}@media(max-width:650px){body{flex-direction:column}aside{width:100%;max-height:42dvh}main{min-height:0}}textarea{width:100%;min-height:64px;background:#333;color:#eee;border:0;padding:8px;resize:vertical}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.figure-label{position:absolute;transform:translate(-50%,-100%);background:#222e;color:white;padding:5px 8px;border-radius:5px;max-width:220px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:12px}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MONEKEN / Studio v32</title><style>*{box-sizing:border-box}body{margin:0;background:#171717;color:#eee;font:13px system-ui;display:flex;height:100dvh}aside{width:260px;padding:14px;overflow:auto;background:#222}main{flex:1;min-width:0;position:relative}canvas{display:block;touch-action:none}h2{font-size:16px}label{display:block;margin:12px 0 4px}input,select,button{background:#333;color:#eee;border:1px solid #555;padding:8px;border-radius:5px;max-width:100%}select{width:100%}input[type=number]{width:70px}button{cursor:pointer;margin:3px 0}button.active{background:#eee;color:#111}#status{position:absolute;bottom:10px;left:10px;background:#222;padding:8px;pointer-events:none}@media(max-width:650px){body{flex-direction:column}aside{width:100%;max-height:42dvh}main{min-height:0}}textarea{width:100%;min-height:64px;background:#333;color:#eee;border:0;padding:8px;resize:vertical}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.figure-label{position:absolute;transform:translate(-50%,-100%);background:#222e;color:white;padding:5px 8px;border-radius:5px;max-width:220px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:12px}
 body{display:grid;grid-template-columns:48px 260px minmax(0,1fr);grid-template-rows:48px minmax(0,1fr);user-select:none}header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 12px;background:#252525}header b{margin-right:auto;letter-spacing:1px}header button{font-size:17px}nav{grid-column:1;grid-row:2;background:#202020;display:flex;flex-direction:column;gap:4px;padding:5px}nav button{width:38px;height:38px;padding:7px;border:0;margin:0}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}aside{grid-column:2;grid-row:2;width:auto;max-height:none;padding:12px}main{grid-column:3;grid-row:2;min-height:0}button,input,select{border:0}aside hr{border:0;border-top:1px solid #444}dialog{color:#eee;background:#252525;border:0;border-radius:10px;width:min(440px,92vw);padding:20px}dialog::backdrop{background:#0009}dialog input:not([type=file]){width:100%}dialog .close{float:right;font-size:20px}textarea,input{user-select:text}body.hideSettings{grid-template-columns:48px 0 minmax(0,1fr)}body.hideSettings aside{display:none}aside .tool-original{display:none}@media(max-width:720px){body,body.hideSettings{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 58px}main{grid-column:1;grid-row:2}nav{grid-column:1;grid-row:3;flex-direction:row;overflow-x:auto;align-items:center;padding:6px;gap:5px}nav button{flex:0 0 42px;height:44px}aside{display:none;position:fixed;z-index:5;bottom:58px;left:0;right:0;max-height:65dvh;border-radius:14px 14px 0 0}body.mobileSettings aside{display:block}header b{font-size:12px}#status{bottom:6px;font-size:11px}}
 </style><style>body,body.hideSettings{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 60px}main{grid-column:1;grid-row:2}nav{grid-column:1;grid-row:3;flex-direction:row;overflow-x:auto;align-items:center}nav button{flex:0 0 44px}#settings{display:none;position:fixed;z-index:8;left:12px;top:60px;bottom:auto;width:min(340px,94vw);max-height:calc(100dvh - 135px);border-radius:12px;overflow:auto}body.panelOpen #settings{display:block}#panelHead{position:sticky;top:0;background:#222;display:flex;justify-content:space-between;align-items:center;touch-action:none;cursor:move;z-index:2}.locked{background:repeating-linear-gradient(135deg,#171717 0 9px,#b99b20 9px 15px)!important;color:white!important}input[type=range]{width:100%}#panelFoot{position:sticky;bottom:0;background:#222;display:flex;gap:8px}#userOpen{display:none}</style><header><b>MONEKEN / STUDIO</b><button id="settingsToggle" aria-label="Настройки">☷</button><button id="aiOpen">✦ ИИ</button><button id="userOpen" aria-label="Меню пользователя">⋮</button></header><nav id="tools"></nav><aside id="settings"><h2>Параметры фигур</h2><small>1000 × 1000</small><label>Библиотека фигур</label><select id="model"></select><label>Загрузить GLB / GLTF / OBJ / STL и файлы текстур</label><input id="upload" type="file" accept=".glb,.gltf,.obj,.stl,.mtl,.bin,.png,.jpg,.jpeg,.webp,.ktx2" multiple><button id="remove">Удалить свою модель</button><label><input id="original" type="checkbox" checked> Оригинальные материалы модели</label><label>Цвет (при отключении оригинала)</label><input id="color" type="color" value="#eeeeee"><label>Размер блока</label><input id="bw" type="number" min="1" max="10" value="3"> × <input id="bh" type="number" min="1" max="10" value="3"><label>Масштаб</label><input id="size" type="number" min="0.1" max="1" step="0.1" value="0.8"><label>Высота (клеток)</label><input id="height" type="number" min="0.1" max="5" step="0.1" value="1.5"><label>Поворот (°)</label><input id="rotation" type="number" value="0" step="15"><label>Шаг вращения (°)</label><input id="turnStep" type="number" min="1" max="360" value="45"><label>Комментарий над фигурой</label><textarea id="commentText" maxlength="500" placeholder="Текст комментария"></textarea><label><input id="showLabels" type="checkbox"> Показывать комментарии</label><hr><button id="paint" class="active">Поставить</button> <button id="erase">Ластик</button> <button id="comment">Комментарий</button> <button id="camera">Камера</button><button id="rotate">Вращение фигур</button><br><button id="undo">Отмена</button> <button id="clear">Очистить</button><br><button id="top">Сверху</button> <button id="fit">Вся доска</button> <button id="center">Центр</button><br><button id="save">Сохранить поле</button> <button id="load">Восстановить</button><p id="msg"></p><small>Колесо — масштаб. Правая кнопка — перемещение. В режиме камеры доступны вращение и жесты.</small></aside><main id="view"><div id="labels"></div><div id="status"></div></main><dialog id="aiDialog"><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form><h2>ИИ / Генерация модели</h2><label>Промпт</label><textarea id="aiPrompt" placeholder="Опишите форму, материал и стиль фигуры"></textarea><label>URL сервера генерации (POST JSON)</label><input id="aiEndpoint" type="url" placeholder="https://your-server.example/generate"><button id="aiGenerate">Создать модель</button><p id="aiStatus">Требуется подключённый сервер генерации GLB.</p></dialog><dialog id="userDialog"><form method="dialog"><button class="close">×</button></form><h2>Пользователь</h2><label>Имя</label><input id="userName" maxlength="80"><button id="userSave">Сохранить профиль</button><p id="libraryCount"></p><button id="exportModels">Экспорт библиотеки</button><label>Восстановить библиотеку</label><input id="importModels" type="file" accept=".json"><p id="userStatus"></p></dialog><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><script type="module">
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MTLLoader} from 'three/addons/loaders/MTLLoader.js';import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';import {STLLoader} from 'three/addons/loaders/STLLoader.js';
@@ -70,7 +70,7 @@ $('settingsToggle').onclick=()=>{if(matchMedia('(max-width:720px)').matches)docu
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('textarea,input:not([type=range]):not([type=button]):not([type=checkbox]):not([type=file]):not([type=color])'))e.preventDefault()},true);
 $('aiOpen').onclick=()=> $('aiDialog').showModal();$('userOpen').onclick=()=>{$('libraryCount').textContent='Сохранённых пользовательских моделей: '+[...library].filter(([id,v])=>v.custom&&!site12(id)).length;$('userDialog').showModal()};
 $('userName').value=localStorage.getItem('chessUser')||'';$('userSave').onclick=()=>{localStorage.setItem('chessUser',$('userName').value);$('userStatus').textContent='Локальный профиль сохранён'};
-$('aiEndpoint').value='https://api-moneken.araicameragame.party/api/jobs';$('aiGenerate').onclick=async()=>{let prompt=prompt22($('aiPrompt').value),endpoint=$('aiEndpoint').value.trim();if(!prompt||!endpoint){$('aiStatus').textContent='Укажите промпт и URL сервера';return}let b=$('aiGenerate');b.disabled=true;try{$('aiStatus').textContent='Генерация…';let result=await studioGenerate('model_3d',{prompt,...await facePayload14('ai')},$('aiStatus'));await quota12();let file=new File([result.blob],'AI-'+Date.now()+'.glb'),g=await parse(file),id=crypto.randomUUID();await saveUserModel22({id,name:prompt.slice(0,60),file,assets:[]});add(id,prompt.slice(0,60),g,true);$('model').value=id;$('aiStatus').textContent='Модель сохранена в библиотеке';await studioAck(result)}catch(e){$('aiStatus').textContent=e.message}finally{b.disabled=false}};
+$('aiEndpoint').value='https://api-moneken.araicameragame.party/api/jobs';$('aiGenerate').onclick=async()=>{let prompt=prompt22($('aiPrompt').value),endpoint=$('aiEndpoint').value.trim();if(!prompt||!endpoint){$('aiStatus').textContent='Укажите промпт и URL сервера';return}let b=$('aiGenerate');b.disabled=true;try{$('aiStatus').textContent='Генерация…';let result=await studioGenerate('model_3d',{prompt,...await facePayload14('ai')},$('aiStatus'));let file=new File([result.blob],'AI-'+Date.now()+'.glb'),g=await parse(file),id=result.id;if(!library.has(id)){await quota12();await saveUserModel22({id,name:prompt.slice(0,60),file,assets:[]});add(id,prompt.slice(0,60),g,true);}$('model').value=id;$('aiStatus').textContent='Модель сохранена в библиотеке';await studioAck(result)}catch(e){$('aiStatus').textContent=e.message}finally{b.disabled=false}};
 const encode=f=>new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res({name:f.name,data:r.result});r.onerror=rej;r.readAsDataURL(f)});const decode=async f=>new File([await (await fetch(f.data)).blob()],f.name);$('exportModels').onclick=async()=>{try{let rows=await store('models','readonly',s=>s.getAll()),out=[];for(let r of rows)if(!site12(r.id))out.push({id:r.id,name:r.name,tag:r.tag||{},file:await encode(r.file),assets:await Promise.all((r.assets||[]).map(encode))});let url=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='chess-models.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){$('userStatus').textContent=e.message}};$('importModels').onchange=async()=>{try{let rows=JSON.parse(await $('importModels').files[0].text());for(let r of rows){if(library.has(r.id)||!userId22(r.id))continue;await quota12();let file=await decode(r.file),assets=await Promise.all((r.assets||[]).map(decode)),g=await parse(file,assets);await saveUserModel22({id:r.id,name:r.name,file,assets,tag:r.tag||{}});add(r.id,r.name,g,true);library.get(r.id).tag=cleanTag22(r.tag)}$('userStatus').textContent='Библиотека восстановлена'}catch(e){$('userStatus').textContent=e.message}};
 
 const mixPanel=document.createElement('section');mixPanel.innerHTML=`<hr><h2>Диффузия моделей</h2><label>Скорость <input id="diffSpeed" type="range" min="1" max="12" value="3"></label><label>Шум <input id="diffNoise" type="range" min="0" max="100" value="80"></label><button id="diffStart">Растекание</button> <button id="diffPause">Пауза</button> <button id="diffSelect">Выделение</button> <button id="diffReset">Сброс</button><p id="diffInfo">Выберите модели на поле.</p><button id="diffAI">ИИ · изображение</button>`;$('settings').append(mixPanel);
@@ -183,10 +183,10 @@ async function studioApi(path,body,token=studioToken){
  const headers={'X-Request-ID':httpId};if(token)headers.Authorization='Bearer '+token;
  if(body!==undefined)headers['Content-Type']='application/json';
  try{
-  const r=await fetch(api20+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(path==='/api/models/request'?300000:60000)});
+  const r=await fetch(api20+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(path==='/api/models/request'||path.endsWith('/file')?300000:60000)});
   record.status=r.status;const type=r.headers.get('Content-Type')||'';
-  if(type.includes('application/json')){let data;try{data=await r.clone().json()}catch{data={error:'Некорректный JSON'}}record.response=compact20(data);if(!r.ok)throw Error(method+' '+path+' · HTTP '+r.status+' · '+(data.error||''))}
-  else if(!r.ok){record.response={error:'HTTP '+r.status};throw Error('HTTP '+r.status)}
+  if(type.includes('application/json')){let data;try{data=await r.clone().json()}catch{data={error:'Некорректный JSON'}}record.response=compact20(data);if(!r.ok){const e=Error(method+' '+path+' · HTTP '+r.status+' · '+(data.error||''));e.httpStatus=r.status;throw e}}
+  else if(!r.ok){record.response={error:'HTTP '+r.status};const e=Error('HTTP '+r.status);e.httpStatus=r.status;throw e}
   else record.response={format:type,size:r.headers.get('Content-Length')||'не указан'};
   record.state='Получено';return r;
  }catch(e){record.state='Ошибка';record.response=record.response||{error:e.message};throw e}
@@ -292,35 +292,55 @@ async function studioGenerate(kind,b,status){
  if(!payload.prompt)throw Error('Введите промпт');
   if(JSON.stringify(payload.composition).length>50000)throw Error('Слишком большой состав стилей; уменьшите область');
  if(payload.image?.length>2000000)throw Error('PNG превью превышает лимит сервера');
- let j=await studioJson('/api/jobs',{kind,payload,requestId:crypto.randomUUID()},token);
+ // POST выполняется один раз. При обрыве сети не создаём повторную платную заявку.
+ const requestId=crypto.randomUUID();
+ if(status)status.textContent='Передача заявки серверу…';
+ let j=await studioJson('/api/jobs',{kind,payload,requestId},token);
+ void refreshStudioJobs20().catch(()=>{});
+ let pollFailures=0;
  for(let i=0;i<2400;i++){
   if(studioToken!==token)throw Error('Кошелёк отключён');
-  if(status)status.textContent=j.stage||j.status;
+  if(status)status.textContent=(j.stage||j.status)+(j.provider&&j.provider!=='—'?' · '+j.provider:'')+(j.progress>0?' · '+Math.round(j.progress)+'%':'');
   if(j.status==='failed')throw Error(j.error||'Запрос отклонён');
   if(['ready','delivered'].includes(j.status)){
    const r=await studioApi('/api/jobs/'+j.id+'/file',undefined,token);const blob=await r.blob();
    return {blob,id:j.id,token};
   }
-  await new Promise(r=>setTimeout(r,2500));j=await studioJson('/api/jobs/'+j.id,undefined,token);
+  await new Promise(r=>setTimeout(r,pollFailures?5000:2500));
+  try{j=await studioJson('/api/jobs/'+j.id,undefined,token);pollFailures=0}
+  catch(e){
+   if([401,403,404].includes(e.httpStatus)||++pollFailures>12)throw e;
+   if(status)status.textContent='Связь с сервером прервана · задача сохранена, повтор проверки…';
+  }
  }
  throw Error('Ожидание истекло; работа остаётся на сервере');
 }
-async function studioAck(result){if(studioToken===result.token)await studioJson('/api/jobs/'+result.id+'/ack',{},result.token).catch(e=>console.warn(e));void refreshStudioJobs20().catch(()=>{})}
+async function studioAck(result){
+ // Только после успешного импорта GLB либо получения PNG. ACK идемпотентен.
+ if(studioToken!==result.token)return false;
+ for(let i=0;i<5;i++){
+  try{await studioJson('/api/jobs/'+result.id+'/ack',{},result.token);void refreshStudioJobs20().catch(()=>{});return true}
+  catch(e){if(studioToken!==result.token||[401,403,404].includes(e.httpStatus))break;await new Promise(r=>setTimeout(r,500*(i+1)))}
+ }
+ // Файл уже получен; не создаём повторный запрос генерации.
+ void refreshStudioJobs20().catch(()=>{});return false;
+}
 const jobsSection20=document.createElement('section');jobsSection20.innerHTML='<h3>Работы на сервере</h3><button id="studioJobsRefresh20">Обновить</button><div id="studioJobsList20"></div>';$('userDialog').append(jobsSection20);
 async function refreshStudioJobs20(){if(!studioToken){studioJobs20=[];renderStudioJobs20();return}studioJobs20=(await studioJson('/api/jobs')).jobs||[];renderStudioJobs20()}
-$('studioJobsRefresh20').onclick=()=>refreshStudioJobs20().catch(e=>alert(e.message));
+$('studioJobsRefresh20').onclick=()=>refreshStudioJobs20().catch(e=>{$('userStatus').textContent=e.message});
+setInterval(()=>{if(studioToken&&$('userDialog').open)void refreshStudioJobs20().catch(()=>{})},7000);
 function renderStudioJobs20(){
- const list=$('studioJobsList20');list.replaceChildren();
+ const list=$('studioJobsList20');if(studioToken&&list.querySelector('button:disabled'))return;list.replaceChildren();
  for(const j of studioJobs20){
   const row=document.createElement('div');const p=document.createElement('p');p.textContent=(j.name||j.id)+' · '+j.stage+(j.error?' · '+j.error:'');row.append(p);
   if(['ready','delivered'].includes(j.status)){
    const b=document.createElement('button');b.textContent=j.format==='glb'?'Импорт GLB':'Скачать PNG';row.append(b);
    b.onclick=async()=>{b.disabled=true;try{const token=studioToken,r=await studioApi('/api/jobs/'+j.id+'/file',undefined,token),blob=await r.blob();
-    if(j.format==='glb'){const f=new File([blob],j.id+'.glb'),g=await parse(f),id=crypto.randomUUID();await quota12();await saveUserModel22({id,name:j.name||f.name,file:f,assets:[]});add(id,j.name||f.name,g,true);$('model').value=id}
+    if(j.format==='glb'){const f=new File([blob],j.id+'.glb'),g=await parse(f),id=j.id;if(!library.has(id)){await quota12();await saveUserModel22({id,name:j.name||f.name,file:f,assets:[]});add(id,j.name||f.name,g,true);}$('model').value=id}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=j.id+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
     await studioAck({id:j.id,token});
    }catch(e){p.textContent=e.message}finally{b.disabled=false}};
-   if(j.format==='png'){const m=document.createElement('button');m.textContent='Создать 3D из PNG';row.append(m);m.onclick=async()=>{m.disabled=true;try{const result=await studioGenerate('image_to_3d',{sourceJobId:j.id,prompt:'3D из изображения'},p);const f=new File([result.blob],result.id+'.glb'),g=await parse(f),id=crypto.randomUUID();await quota12();await saveUserModel22({id,name:f.name,file:f,assets:[]});add(id,f.name,g,true);$('model').value=id;await studioAck(result)}catch(e){p.textContent=e.message}finally{m.disabled=false}}}
+   if(j.format==='png'){const m=document.createElement('button');m.textContent='Создать 3D из PNG';row.append(m);m.onclick=async()=>{m.disabled=true;try{const result=await studioGenerate('image_to_3d',{sourceJobId:j.id,prompt:'3D из изображения'},p);const f=new File([result.blob],result.id+'.glb'),g=await parse(f),id=result.id;if(!library.has(id)){await quota12();await saveUserModel22({id,name:f.name,file:f,assets:[]});add(id,f.name,g,true);}$('model').value=id;await studioAck(result)}catch(e){p.textContent=e.message}finally{m.disabled=false}}}
   }
   list.append(row);
  }
@@ -339,7 +359,7 @@ function makeComposition(ranked,sum){let map=new Map();for(let [i,w] of ranked){
 const blendDialog=document.createElement('dialog');blendDialog.innerHTML='<h2>AI / Комбинаторика одежды</h2><pre id="blendWeights" style="white-space:pre-wrap"></pre><label>Описание нового образа</label><textarea id="blendPrompt" rows="8"></textarea><label>URL сервера генерации GLB</label><input id="blendEndpoint" type="url"><button id="blendRun">Создать и заменить манекен</button><button id="blendClose">Закрыть</button><p id="blendStatus"></p>';document.body.append(blendDialog);let blendKey,blendTarget;
 function openBlend(k){if(!unlocked){access12();return}let v=cells.get(k);if(!v?.mixed)return;blendKey=k;blendTarget=v;let comp=v.composition||[];$('blendWeights').textContent=comp.map(r=>r.name+' — '+(r.weight*100).toFixed(1)+'%').join('\n')||v.blend;$('blendPrompt').value='Создай одетого персонажа. Объедини силуэты, материалы и детали одежды пропорционально весам; разреши противоречия, сохрани цельность образа.\n'+(comp.length?comp.map(r=>`${r.name} (${(r.weight*100).toFixed(1)}%): ${JSON.stringify(r.tag)} ${r.comments.join('; ')}`).join('\n'):v.blend);if(v.deformations?.length)$('blendPrompt').value+='\nДеформации потока:\n'+effectText11(v.deformations);$('blendPrompt').value=prompt22($('blendPrompt').value);$('blendEndpoint').value=$('aiEndpoint').value;$('blendStatus').textContent='';blendDialog.showModal()}
 $('blendClose').onclick=()=>blendDialog.close();const previousGen=$('gen5').onclick;$('gen5').onclick=()=>{if(cells.get(selected)?.mixed)openBlend(selected);else previousGen()};
-$('blendRun').onclick=async()=>{if(!unlocked){access12();return}let b=$('blendRun'),k=blendKey,v=blendTarget,prompt=prompt22($('blendPrompt').value),endpoint=$('blendEndpoint').value.trim();if(!endpoint||!prompt){$('blendStatus').textContent='Укажите URL и описание';return}b.disabled=true;try{$('blendStatus').textContent='Анализ и генерация…';let result=await studioGenerate('fashion_composition',{prompt,...await facePayload14('blend'),composition:v.composition||[],deformations:v.deformations||[]},$('blendStatus'));await quota12();let file=new File([result.blob],'fashion-'+Date.now()+'.glb'),g=await parse(file),id=crypto.randomUUID(),tag={'Описание':prompt,'Происхождение':JSON.stringify(v.composition||[]),...(v.deformations?.length?{'Деформации':effectText11(v.deformations)}:{})};await saveUserModel22({id,name:file.name,file,assets:[],tag});add(id,file.name,g,true);library.get(id).tag=cleanTag22(tag);await studioAck(result);if(cells.get(k)!==v){$('blendStatus').textContent='Модель сохранена, но клетка изменилась; замена отменена';return}history.push([[k,v]]);redoStack.length=0;cells.set(k,{...v,id,original:true,mixed:false,comment:prompt.slice(0,500),fashion:true});dirty=true;$('blendStatus').textContent='Образ сохранён и манекен заменён'}catch(e){$('blendStatus').textContent=e.message}finally{b.disabled=false}};
+$('blendRun').onclick=async()=>{if(!unlocked){access12();return}let b=$('blendRun'),k=blendKey,v=blendTarget,prompt=prompt22($('blendPrompt').value),endpoint=$('blendEndpoint').value.trim();if(!endpoint||!prompt){$('blendStatus').textContent='Укажите URL и описание';return}b.disabled=true;try{$('blendStatus').textContent='Анализ и генерация…';let result=await studioGenerate('fashion_composition',{prompt,...await facePayload14('blend'),composition:v.composition||[],deformations:v.deformations||[]},$('blendStatus'));let file=new File([result.blob],'fashion-'+Date.now()+'.glb'),g=await parse(file),id=result.id,tag={'Описание':prompt,'Происхождение':JSON.stringify(v.composition||[]),...(v.deformations?.length?{'Деформации':effectText11(v.deformations)}:{})};if(!library.has(id)){await quota12();await saveUserModel22({id,name:file.name,file,assets:[],tag});add(id,file.name,g,true);library.get(id).tag=cleanTag22(tag)}await studioAck(result);if(cells.get(k)!==v){$('blendStatus').textContent='Модель сохранена, но клетка изменилась; замена отменена';return}history.push([[k,v]]);redoStack.length=0;cells.set(k,{...v,id,original:true,mixed:false,comment:prompt.slice(0,500),fashion:true});dirty=true;$('blendStatus').textContent='Образ сохранён и манекен заменён'}catch(e){$('blendStatus').textContent=e.message}finally{b.disabled=false}};
 const style6=document.createElement('style');style6.textContent='#tagRows>div{display:grid;grid-template-columns: minmax(90px,1fr) minmax(100px,2fr) 32px;gap:6px;margin:8px 0}#tagRows textarea{min-height:55px}#tagRows input,#tagRows textarea{width:100%;min-width:0}dialog:has(#tagRows),dialog:has(#blendPrompt){width:min(620px,94vw);max-height:85dvh;overflow:auto}#blendPrompt,#blendEndpoint{width:100%}';document.head.append(style6);
 const finalStyle=document.createElement('style');finalStyle.textContent=`:root{color-scheme:dark;accent-color:#aaa}body{font-family:system-ui,sans-serif}#settings{scrollbar-width:thin;scrollbar-color:#555 #222}#settings input[type=range]{width:100%;accent-color:#aaa}nav{justify-content:safe center;padding-bottom:env(safe-area-inset-bottom,0px)}nav button{border-radius:9px}#settings label{color:#bcbcbc}#settings section{border-bottom:1px solid #444;padding-bottom:10px}dialog{max-height:85dvh;overflow:auto}button:focus-visible{outline:2px solid #aaa}@media(max-width:720px){#settings{max-height:65dvh;width:min(94vw,360px)}nav{justify-content:flex-start}}`;document.head.append(finalStyle);
 
@@ -534,6 +554,119 @@ button:focus-visible{outline:2px solid #ebebeb;outline-offset:2px}
 @media(max-width:650px){body,body.hideSettings{grid-template-rows:48px minmax(0,1fr) 59px}header{padding:0 7px}header b{font-size:11px}#tools{justify-content:flex-start;padding:7px 6px;gap:3px}#tools button{height:44px;width:44px;min-width:44px;flex-basis:44px}#settings{left:6px;top:55px;width:min(340px,calc(100vw - 12px));max-height:calc(100dvh - 124px)}}
 `;
 document.head.append(style30);
+// ===== v32 / компактные монохромные пиктограммы инструментов и верхнее меню =====
+// Общие понятные символы редактора, собственные SVG-контуры; не копия интерфейса Photoshop.
+const paths32={
+ more:'M5 12h.1M12 12h.1M19 12h.1', settings:'M4 7h16M4 12h16M4 17h16M8 4v6M15 9v6M10 14v6',
+ spark:'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 8 0 0 1 16 0v2',
+ info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 11v6M12 7h.01',
+ support:'M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v6h4v-6M20 12h2v6h-4v-6M18 19q0 3-5 3h-2',
+ tariff:'M3 4h9l9 9-8 8-10-10zM7 8h.01',
+ blog:'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8',
+ close:'M6 6l12 12M18 6L6 18',
+ add:'M12 4v16M4 12h16', check:'M4 12l5 5L20 6',
+ trash:'M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+ save:'M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8',
+ down:'M12 3v12M7 10l5 5 5-5M4 17v4h16v-4',
+ up:'M12 16V4M7 9l5-5 5 5M4 17v4h16v-4',
+ refresh:'M20 10a8 8 0 1 0-2 8M20 4v6h-6',
+ folder:'M3 6h8l2 2h8v12H3z',
+ tag:'M3 4h9l9 9-8 8-10-10zM7 8h.01',
+ wallet:'M3 6h16v15H3zM19 10h3v7h-7v-7zM16 13h.01',
+ arrow:'M5 12h14M13 6l6 6-6 6', image:'M3 4h18v16H3zM6 16l4-5 3 3 3-4 3 6M8 8h.01',
+ undo:'M4 10h10a6 6 0 0 1 0 12M4 10l6-6M4 10l6 6',
+ eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+ grid:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',
+ link:'M9 14l6-6M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',
+ tool:'M4 4h7v7H4zM13 13h7v7h-7zM15 4h5v5M4 15v5h5'
+};
+function icon32(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('uiIcon32');
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths32[name]||paths32.tool);svg.append(path);return svg;
+}
+const more32=document.createElement('button');more32.id='moreMenu32';more32.title='Меню';more32.setAttribute('aria-label','Меню');more32.setAttribute('aria-expanded','false');more32.append(icon32('more'));document.querySelector('header').append(more32);
+const popup32=document.createElement('div');popup32.id='morePopup32';popup32.hidden=true;document.body.append(popup32);
+const page32=document.createElement('dialog');page32.id='infoPanel32';
+const pageTitle32=document.createElement('h2'),pageContent32=document.createElement('section'),pageClose32=document.createElement('button');
+pageClose32.className='close';pageClose32.setAttribute('aria-label','Закрыть');pageClose32.append(icon32('close'));pageClose32.onclick=()=>page32.close();
+page32.append(pageClose32,pageTitle32,pageContent32);document.body.append(page32);
+const content32={
+ info:['Информация','MONEKEN / Studio','Рабочая доска для 3D-фигур, смешивания одежды и генерации образов. Базовые модели загружаются автоматически.'],
+ support:['Техподдержка','Если запрос не обработан','Проверьте соединение, наличие коллекции Micely и статус заявки в профиле. При обращении укажите ID запроса и сообщение об ошибке.'],
+ tariff:['Тариф','Доступ к студии','Четыре базовые фигуры бесплатны. Закрытые модели и генерация доступны при подтверждённой коллекции Micely. Стоимость отдельных тарифов не опубликована.'],
+ blog:['Блог','Обновление v32','Улучшены передача заявок, отображение состояния генерации и получение результатов.']
+};
+function closeMenu32(){popup32.hidden=true;more32.setAttribute('aria-expanded','false')}
+for(const [key,[label,title,description]] of Object.entries(content32)){
+ const b=document.createElement('button');b.append(icon32(key),document.createTextNode(label));b.onclick=()=>{
+  closeMenu32();pageTitle32.textContent=label;pageContent32.replaceChildren();
+  const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=description;pageContent32.append(h,p);
+  if(key==='support'){const a=document.createElement('a');a.href='https://github.com/Roman22022000/Maneken';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Репозиторий проекта';pageContent32.append(a)}
+  page32.showModal();
+ };popup32.append(b)
+}
+more32.onclick=()=>{popup32.hidden=!popup32.hidden;more32.setAttribute('aria-expanded',String(!popup32.hidden));if(!popup32.hidden)popup32.querySelector('button')?.focus()};
+document.addEventListener('pointerdown',e=>{if(!popup32.hidden&&!popup32.contains(e.target)&&!more32.contains(e.target))closeMenu32()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup32.hidden){closeMenu32();more32.focus()}});
+const chooseIcon32=b=>{
+ const v=(b.id+' '+b.title+' '+b.textContent).toLowerCase();
+ if(b.classList.contains('close')||/закрыть|^ +×$/.test(v))return 'close';
+ if(/кошел|wallet|nft/.test(v))return 'wallet';
+ if(/профил|user/.test(v))return 'user';
+ if(/ии|генера|создать|смеш|ai|✦/.test(v))return 'spark';
+ if(/удал|очист|erase|reset/.test(v))return 'trash';
+ if(/скача|экспорт/.test(v))return 'down';
+ if(/импорт|загруз|восстанов/.test(v))return 'up';
+ if(/сохран|save/.test(v))return 'save';
+ if(/провер|обнов|refresh/.test(v))return 'refresh';
+ if(/анкет|бирк|tag/.test(v))return 'tag';
+ if(/отмена|undo/.test(v))return 'undo';
+ if(/добав|^ +\+/.test(v))return 'add';
+ if(/настрой|параметр|settings/.test(v))return 'settings';
+ if(/примен|подтвер|одобр/.test(v))return 'check';
+ if(/информац|info/.test(v))return 'info';
+ if(/фото|изображ|png/.test(v))return 'image';
+ if(/поле|доск|библиотек/.test(v))return 'grid';
+ return 'tool';
+};
+function decorate32(b){
+ if(b.querySelector('svg')||b.closest('#morePopup32')||b.classList.contains('tool-original'))return;
+ const caption=b.textContent.trim();if(!caption&&!b.title)return;
+ const key=({'×':'close','◎':'user','✦':'spark','⋮':'more','☷':'settings'})[caption]||chooseIcon32(b);
+ if(['×','◎','✦','⋮','☷'].includes(caption)){
+  if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.title||({'×':'Закрыть','◎':'Профиль','✦':'ИИ','⋮':'Меню','☷':'Настройки'}[caption]));
+  b.replaceChildren(icon32(key));b.classList.add('iconOnly32');
+ } else b.prepend(icon32(key));
+}
+document.querySelectorAll('button').forEach(decorate32);
+// Динамические кнопки библиотек и результатов оформляются без перезаписи обработчиков.
+new MutationObserver(list=>{
+ for(const change of list)for(const n of change.addedNodes)if(n.nodeType===1){
+  if(n.matches('button'))decorate32(n);
+  n.querySelectorAll('button').forEach(decorate32);
+ }
+}).observe(document.body,{childList:true,subtree:true});
+const compact32=document.createElement('style');compact32.textContent=`
+.uiIcon32{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+button:not(.tool-original){gap:4px}button>.uiIcon32{margin-right:4px}button.iconOnly32>.uiIcon32,header button>.uiIcon32,#tools button>.uiIcon32{margin:0}
+header b{margin-right:auto}#moreMenu32{min-width:38px;width:38px;padding:0}#moreMenu32 path{stroke-width:3.2}
+#morePopup32{position:fixed;right:6px;top:46px;z-index:1000;background:#262626;border:1px solid #464646;border-radius:7px;padding:4px;min-width:175px;box-shadow:0 6px 16px #0005}
+#morePopup32[hidden]{display:none}#morePopup32 button{display:flex;width:100%;align-items:center;text-align:left;gap:8px;margin:0 0 2px;padding:6px 9px;min-height:36px;border-radius:4px;background:transparent}
+#morePopup32 button:last-child{margin:0}#morePopup32 button:hover,#morePopup32 button:focus-visible{background:#3b3b3b}
+#infoPanel32{width:min(440px,calc(100vw - 16px))}#infoPanel32 h3{margin:6px 0;font-size:14px}#infoPanel32 p{line-height:1.5;margin:6px 0}#infoPanel32 a{color:#ddd;text-underline-offset:3px}
+#tools{gap:2px;padding:5px 6px}#tools button{margin:0;min-width:40px;min-height:40px}
+#settings{padding:7px;left:5px;top:54px;border-radius:7px}#settings label{margin:6px 0 2px}
+#settings button,dialog button{min-height:34px;margin:1px;padding:5px 7px;border-radius:5px}
+#settings input,#settings select,#settings textarea,dialog input,dialog textarea,dialog select{margin:1px 0;padding:5px 6px}
+#panelHead+div{gap:2px!important;margin:3px 0 5px}#panelFoot{gap:2px}
+dialog{padding:10px;border-radius:8px}dialog h2{margin:0 0 6px}dialog h3{margin:8px 0 4px}dialog p{margin:4px 0}
+dialog label{margin:6px 0 2px}.archiveTools20{gap:3px}
+#studioJobsList20>div{border-bottom:1px solid #383838;padding:4px 0}
+@media(max-width:650px){#tools button{min-height:44px}#settings{top:51px;left:4px}#morePopup32{top:47px;right:4px}header{gap:2px;padding:0 5px}header b{font-size:11px}#bootStatus30{max-width:20vw}}
+`;document.head.append(compact32);
+
 // ЭТАП 4. При открытии сайта автоматически выдаём все четыре бесплатных GLB.
 void preloadFigures30(FIGURES22.filter(m=>!m.premium));
 </script></html>
